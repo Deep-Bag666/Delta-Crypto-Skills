@@ -1,0 +1,254 @@
+{
+  "total_tests": 23,
+  "passed": 23,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "total_duration_sec": 338.1655616760254,
+  "results": {
+    "syntax_all": {
+      "passed": true,
+      "details": {
+        "failed_files": []
+      },
+      "duration_ms": 5689.78214263916,
+      "timestamp": "2026-12-09T01:24:10.333986+00:00"
+    },
+    "agent_files_exist": {
+      "passed": true,
+      "details": {
+        "missing": []
+      },
+      "duration_ms": 11.736631393432617,
+      "timestamp": "2026-12-09T01:24:10.346004+00:00"
+    },
+    "docs_exist": {
+      "passed": true,
+      "details": {
+        "missing": []
+      },
+      "duration_ms": 1.6574859619140625,
+      "timestamp": "2026-12-09T01:24:10.347910+00:00"
+    },
+    "config_files_valid": {
+      "passed": true,
+      "details": {
+        "invalid": []
+      },
+      "duration_ms": 3.4101009368896484,
+      "timestamp": "2026-12-09T01:24:10.351474+00:00"
+    },
+    "delta_client_products": {
+      "passed": true,
+      "details": {
+        "output": "Mock test passed: client creation, environment mapping, and fallback helpers verified",
+        "mode": "mock"
+      },
+      "duration_ms": 251.16395950317383,
+      "timestamp": "2026-12-09T01:24:10.602871+00:00"
+    },
+    "delta_client_tickers": {
+      "passed": true,
+      "details": {
+        "output": "Mock test passed: client creation with India environment verified",
+        "mode": "mock"
+      },
+      "duration_ms": 251.2955665588379,
+      "timestamp": "2026-12-09T01:24:10.602989+00:00"
+    },
+    "scanner_universe": {
+      "passed": true,
+      "details": {
+        "output_lines": [
+          "  NVDAXUSD: mark=130.2605, 24h vol=$758,856",
+          "  DOGEUSD: mark=0.0484, 24h vol=$590,769",
+          "  SILVERUSD: mark=45.9771, 24h vol=$306,671",
+          "  ... and 7 more",
+          ""
+        ],
+        "stderr": ""
+      },
+      "duration_ms": 23598.519325256348,
+      "timestamp": "2026-12-09T01:24:34.201561+00:00"
+    },
+    "scanner_daily": {
+      "passed": true,
+      "details": {
+        "hits_found": 4,
+        "output_tail": [
+          "  NVDAXUSD     breakout_20d              close 231.1500 > 20d high 230.8500",
+          "  USOONUSD     oversold                  RSI14 19.9",
+          "  ADAUSD       bull_flag                 16.8% up, 5d range 3.7%",
+          "  SNDKBUSD     breakout_20d              close 201.7113 > 20d high 200.4162",
+          ""
+        ],
+        "stderr": ""
+      },
+      "duration_ms": 31613.539218902588,
+      "timestamp": "2026-12-09T01:25:05.815279+00:00"
+    },
+    "scanner_session": {
+      "passed": true,
+      "details": {
+        "breakouts": 0,
+        "output_tail": [
+          "Scanning 17 symbols for asian session (18:30 - 02:30 UTC) up to 01:25 UTC...",
+          "Saved watchlist to /data/data/com.termux/files/home/delta-crypto-skills/trader/watchlist.json",
+          "Found 0 session breakouts:",
+          ""
+        ],
+        "session_used": "asian",
+        "returncode": 1
+      },
+      "duration_ms": 11863.365888595581,
+      "timestamp": "2026-12-09T01:25:17.679154+00:00"
+    },
+    "news_skill": {
+      "passed": true,
+      "details": {
+        "output": "Checking news for 2 symbols: BTCUSD, ETHUSD\nNo new items.\n"
+      },
+      "duration_ms": 8675.571203231812,
+      "timestamp": "2026-12-09T01:25:26.354986+00:00"
+    },
+    "entry_skill_check": {
+      "passed": true,
+      "details": {
+        "status": "waiting",
+        "output_tail": "{\n  \"symbol\": \"BTCUSD\",\n  \"setup\": \"session\",\n  \"status\": \"waiting\",\n  \"message\": \"last close $47348.0000 (00:05 UTC), $233.5000 under range high 47581.5000 (+0.49%). Next candle forming ($47348.0000 so far, closes 01:35 UTC); it does not count until it closes.\",\n  \"time\": \"2026-12-09T01:25:26.76510"
+      },
+      "duration_ms": 1703.4904956817627,
+      "timestamp": "2026-12-09T01:25:28.058649+00:00"
+    },
+    "exit_skill_plan": {
+      "passed": true,
+      "details": {
+        "plan_created": true,
+        "plan_entry": 48000.0,
+        "plan_stop": 47550.0,
+        "plan_target": 48900.0
+      },
+      "duration_ms": 24655.005931854248,
+      "timestamp": "2026-12-09T01:25:52.713929+00:00"
+    },
+    "timemachine_skill": {
+      "passed": true,
+      "details": {
+        "verdict": "Leans toward the stop: target first 20.3% vs stop first 79.7%.",
+        "replays": 100,
+        "duration_sec": 26.86465287208557
+      },
+      "duration_ms": 26864.677667617798,
+      "timestamp": "2026-12-09T01:26:19.579003+00:00"
+    },
+    "budget_skill": {
+      "passed": true,
+      "details": {
+        "contracts": 4,
+        "order_valid": true
+      },
+      "duration_ms": 9906.3880443573,
+      "timestamp": "2026-12-09T01:26:29.485909+00:00"
+    },
+    "risk_skill": {
+      "passed": true,
+      "details": {
+        "verdict": "PASS  #1 buy BTCUSD 4 contracts, entry",
+        "returncode": 0
+      },
+      "duration_ms": 542.7079200744629,
+      "timestamp": "2026-12-09T01:26:30.028842+00:00"
+    },
+    "broker_ticket_show": {
+      "passed": true,
+      "details": {
+        "output_tail": [
+          "  READY: crypto-risk PASS, waiting for your yes",
+          "  Delta Exchange place_order JSON:",
+          "    {\"symbol\": \"BTCUSD\", \"side\": \"buy\", \"size\": \"4\", \"order_type\": \"market\", \"time_in_force\": \"gtc\", \"stop_loss_price\": \"47550.0\", \"take_profit_price\": \"48900.0\", \"leverage\": \"20\", \"margin_mode\": \"cross\"}",
+          "",
+          ""
+        ]
+      },
+      "duration_ms": 466.25351905822754,
+      "timestamp": "2026-12-09T01:26:30.495215+00:00"
+    },
+    "alerts_skill_check": {
+      "passed": true,
+      "details": {
+        "returncode": 1,
+        "output": ""
+      },
+      "duration_ms": 5746.993064880371,
+      "timestamp": "2026-12-09T01:26:36.242387+00:00"
+    },
+    "analyst_skill": {
+      "passed": true,
+      "details": {
+        "has_quarterly_data": true,
+        "output_tail": "{\n  \"UNIUSD\": {\n    \"symbol\": \"UNIUSD\",\n    \"slug\": \"uniswap\",\n    \"name\": \"Uniswap\",\n    \"category\": \"\",\n    \"defillama\": {\n      \"name\": \"Uniswap\",\n      \"symbol\": \"UNI\",\n      \"category\": \"\",\n     "
+      },
+      "duration_ms": 30205.767154693604,
+      "timestamp": "2026-12-09T01:27:06.448397+00:00"
+    },
+    "whales_skill": {
+      "passed": true,
+      "details": {
+        "output": "Checking whale movements for BTCUSD (last 1h, min $100,000)...\nOpen Interest: BTCUSD\n  - OI: $0\n  - 2026-12-09 01:27 UTC\n\n"
+      },
+      "duration_ms": 1028.7675857543945,
+      "timestamp": "2026-12-09T01:27:07.498946+00:00"
+    },
+    "performance_benchmarks": {
+      "passed": true,
+      "details": {
+        "benchmarks": {
+          "get_products_avg_sec": 5.403315146764119,
+          "get_tickers_avg_sec": 1.8580556710561116,
+          "get_candles_4h_avg_sec": 0.34660545984903973,
+          "scanner_universe_sec": 8.757644176483154,
+          "scanner_daily_sec": 20.238772869110107,
+          "timemachine_100_replays_sec": 31.414987564086914
+        }
+      },
+      "duration_ms": 88017.16589927673,
+      "timestamp": "2026-12-09T01:28:35.516259+00:00"
+    },
+    "edge_cases": {
+      "passed": true,
+      "details": {
+        "details": {
+          "invalid_symbol": true,
+          "missing_plan": true,
+          "risk_no_orders": true,
+          "alerts_empty": true
+        }
+      },
+      "duration_ms": 22844.29955482483,
+      "timestamp": "2026-12-09T01:28:58.360791+00:00"
+    },
+    "integration_workflow": {
+      "passed": true,
+      "details": {
+        "steps": {
+          "scan": true,
+          "entry_check": true,
+          "exit_plan": true,
+          "budget": true,
+          "risk": true,
+          "alerts": true
+        }
+      },
+      "duration_ms": 43641.26420021057,
+      "timestamp": "2026-12-09T01:29:42.002620+00:00"
+    },
+    "concurrent_safety": {
+      "passed": true,
+      "details": {
+        "completed": 5,
+        "all_ok": true
+      },
+      "duration_ms": 805.8433532714844,
+      "timestamp": "2026-12-09T01:29:42.808835+00:00"
+    }
+  }
+}

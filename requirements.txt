@@ -1,0 +1,7 @@
+# Delta Exchange Crypto Trading Skills
+# Standard library only - no external dependencies required!
+# Python 3.8+
+
+# Optional development dependencies
+# pytest>=7.0
+# markdownlint-cli>=0.35

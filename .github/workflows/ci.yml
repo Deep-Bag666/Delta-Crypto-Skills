@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+
+      - name: Syntax check all Python files
+        run: |
+          python -m py_compile skills/delta_client.py
+          for f in skills/crypto-*/*.py; do
+            python -m py_compile "$f"
+            echo "✓ $f"
+          done
+
+      - name: Check SKILL.md files exist
+        run: |
+          for d in skills/crypto-*; do
+            if [ ! -f "$d/SKILL.md" ]; then
+              echo "Missing SKILL.md in $d"
+              exit 1
+            fi
+            echo "✓ $d/SKILL.md"
+          done
+
+      - name: Validate JSON configs
+        run: |
+          python -c "
+          import json, glob
+          for f in glob.glob('trader/*.json'):
+            with open(f) as fp:
+              json.load(fp)
+            print(f'✓ {f}')
+          "
+
+      - name: Run basic functionality tests
+        run: |
+          # Test delta_client import
+          python -c "import sys; sys.path.insert(0, 'skills'); from delta_client import DeltaClient; print('✓ delta_client imports')"
+
+          # Test each skill module imports
+          for skill in crypto-scanner crypto-news crypto-entry crypto-exit crypto-timemachine crypto-budget crypto-risk crypto-broker crypto-alerts crypto-analyst crypto-whales; do
+            python -c "import sys; sys.path.insert(0, 'skills'); exec(open(f'skills/{skill}/{skill.replace(\"crypto-\", \"\")}.py').read().split('if __name__')[0]); print(f'✓ {skill} imports')"
+          done
+
+      - name: Verify README links
+        run: |
+          # Basic check that all skills mentioned in README exist
+          for skill in crypto-scanner crypto-news crypto-entry crypto-exit crypto-timemachine crypto-budget crypto-risk crypto-broker crypto-alerts crypto-analyst crypto-whales; do
+            if [ ! -d "skills/$skill" ]; then
+              echo "Missing skill directory: $skill"
+              exit 1
+            fi
+            echo "✓ $skill"
+          done
+
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown files
+        run: |
+          # Install markdownlint
+          npm install -g markdownlint-cli
+          # Lint all markdown files
+          markdownlint "**/*.md" --ignore node_modules --ignore trader || true
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for secrets
+        run: |
+          # Check no API keys committed
+          if grep -r "delta_api_key.*[A-Za-z0-9]" trader/ --include="*.json" | grep -v "example" | grep -v "YOUR_"; then
+            echo "ERROR: Potential API key found in config!"
+            exit 1
+          fi
+          if grep -r "etherscan_api_key.*[A-Za-z0-9]" trader/ --include="*.json" | grep -v "example" | grep -v "YOUR_"; then
+            echo "ERROR: Potential API key found in config!"
+            exit 1
+          fi
+          echo "✓ No secrets detected in committed files"
+
+      - name: Verify .gitignore covers secrets
+        run: |
+          if ! grep -q "trader/config.json" .gitignore; then
+            echo "ERROR: trader/config.json not in .gitignore"
+            exit 1
+          fi
+          if ! grep -q "trader/whale-addresses.json" .gitignore; then
+            echo "ERROR: trader/whale-addresses.json not in .gitignore"
+            exit 1
+          fi
+          echo "✓ .gitignore covers secret files"
