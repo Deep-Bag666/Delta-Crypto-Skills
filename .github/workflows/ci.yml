@@ -55,7 +55,7 @@ jobs:
           python -c "import sys; sys.path.insert(0, 'skills'); from delta_client import DeltaClient; print('✓ delta_client imports')"
 
           # Test each skill module imports (using importlib to avoid __file__ issues)
-          python3 -c '
+          python3 << 'PYEOF'
 import sys
 import importlib.util
 
@@ -79,7 +79,7 @@ for skill_dir, module_name in skills:
     sys.modules[module_name] = module
     spec.loader.exec_module(module)
     print("✓ " + skill_dir + " imports")
-'
+PYEOF
 
       - name: Verify README links
         run: |
