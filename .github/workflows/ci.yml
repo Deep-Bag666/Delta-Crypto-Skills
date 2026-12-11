@@ -54,10 +54,32 @@ jobs:
           # Test delta_client import
           python -c "import sys; sys.path.insert(0, 'skills'); from delta_client import DeltaClient; print('✓ delta_client imports')"
 
-          # Test each skill module imports
-          for skill in crypto-scanner crypto-news crypto-entry crypto-exit crypto-timemachine crypto-budget crypto-risk crypto-broker crypto-alerts crypto-analyst crypto-whales; do
-            python -c "import sys; sys.path.insert(0, 'skills'); exec(open(f'skills/{skill}/{skill.replace(\"crypto-\", \"\")}.py').read().split('if __name__')[0]); print(f'✓ {skill} imports')"
-          done
+          # Test each skill module imports (using importlib to avoid __file__ issues)
+          python3 -c '
+import sys
+import importlib.util
+
+skills = [
+    ("crypto-scanner", "scan"),
+    ("crypto-news", "news"),
+    ("crypto-entry", "entry"),
+    ("crypto-exit", "exit"),
+    ("crypto-timemachine", "timemachine"),
+    ("crypto-budget", "size"),
+    ("crypto-risk", "check"),
+    ("crypto-broker", "ticket"),
+    ("crypto-alerts", "alerts"),
+    ("crypto-analyst", "metrics"),
+    ("crypto-whales", "whales"),
+]
+
+for skill_dir, module_name in skills:
+    spec = importlib.util.spec_from_file_location(module_name, "skills/" + skill_dir + "/" + module_name + ".py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    print("✓ " + skill_dir + " imports")
+'
 
       - name: Verify README links
         run: |
@@ -74,6 +96,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Check markdown files
         run: |
           # Install markdownlint
