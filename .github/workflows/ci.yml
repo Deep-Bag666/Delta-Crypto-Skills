@@ -55,31 +55,36 @@ jobs:
           python -c "import sys; sys.path.insert(0, 'skills'); from delta_client import DeltaClient; print('✓ delta_client imports')"
 
           # Test each skill module imports (using importlib to avoid __file__ issues)
-          python3 << 'PYEOF'
+          # Write Python script to file first to avoid shell quoting issues
+          python3 -c "
+with open('test_imports.py', 'w') as f:
+    f.write('''
 import sys
 import importlib.util
 
 skills = [
-    ("crypto-scanner", "scan"),
-    ("crypto-news", "news"),
-    ("crypto-entry", "entry"),
-    ("crypto-exit", "exit"),
-    ("crypto-timemachine", "timemachine"),
-    ("crypto-budget", "size"),
-    ("crypto-risk", "check"),
-    ("crypto-broker", "ticket"),
-    ("crypto-alerts", "alerts"),
-    ("crypto-analyst", "metrics"),
-    ("crypto-whales", "whales"),
+    (\"crypto-scanner\", \"scan\"),
+    (\"crypto-news\", \"news\"),
+    (\"crypto-entry\", \"entry\"),
+    (\"crypto-exit\", \"exit\"),
+    (\"crypto-timemachine\", \"timemachine\"),
+    (\"crypto-budget\", \"size\"),
+    (\"crypto-risk\", \"check\"),
+    (\"crypto-broker\", \"ticket\"),
+    (\"crypto-alerts\", \"alerts\"),
+    (\"crypto-analyst\", \"metrics\"),
+    (\"crypto-whales\", \"whales\"),
 ]
 
 for skill_dir, module_name in skills:
-    spec = importlib.util.spec_from_file_location(module_name, "skills/" + skill_dir + "/" + module_name + ".py")
+    spec = importlib.util.spec_from_file_location(module_name, \"skills/\" + skill_dir + \"/\" + module_name + \".py\")
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
     spec.loader.exec_module(module)
-    print("✓ " + skill_dir + " imports")
-PYEOF
+    print(\"✓ \" + skill_dir + \" imports\")
+''')
+"
+          python3 test_imports.py
 
       - name: Verify README links
         run: |
